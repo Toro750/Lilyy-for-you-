@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Beautiful Lily 🌸</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fff0f5, #e6f0ff);
+    font-family: "Poppins", sans-serif;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    text-align: center;
+    max-width: 420px;
+  }
+
+  .flower {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 10px auto;
+  }
+
+  h1 {
+    color: #ff6ea6;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .btns {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s;
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  .btn1 { background: linear-gradient(135deg, #ff7eb9, #ff65a3); }
+  .btn2 { background: linear-gradient(135deg, #7aa8ff, #86d3ff); color: #04345a; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: 10%;
+    transform: translateX(-50%);
+    background: white;
+    color: #333;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    max-width: 80%;
+    text-align: center;
+    font-size: 15px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  .confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .confetti span {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: pink;
+    animation: fall 2s linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <svg class="flower" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(100,100)">
+      <path d="M0-40C25-80,60-60,50-10C40,30,10,40,0,10Z" fill="#ffd6ec" transform="rotate(-25)"/>
+      <path d="M0-40C-25-80,-60-60,-50-10C-40,30,-10,40,0,10Z" fill="#ffe3f5" transform="rotate(25)"/>
+      <circle cx="0" cy="0" r="10" fill="#ffb3d9"/>
+    </g>
+  </svg>
+
+  <h1>For You, My Lily 🌸</h1>
+  <p>Hey beautiful, I just wanted to remind you how incredible you are.</p>
+  <p>Your heart is kind, your smile is magical, and you’re becoming even stronger every day.  
+  Don’t ever doubt your beauty — it’s not just outside, it’s in everything you do.</p>
+  <p>You said you’re working on yourself — and I’m proud of that.  
+  Remember: real beauty is confidence, peace, and self-love.  
+  You already have all of that inside you.</p>
+
+  <div class="btns">
+    <button class="btn1" id="btn1">💖 Appreciation</button>
+    <button class="btn2" id="btn2">🌼 Motivation</button>
+  </div>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+  const confetti = document.getElementById('confetti');
+
+  function createToast(text) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = text;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+  }
+
+  function launchConfetti() {
+    for (let i = 0; i < 25; i++) {
+      const c = document.createElement('span');
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = `hsl(${Math.random()*360},70%,70%)`;
+      c.style.animationDuration = (Math.random() * 2 + 1) + 's';
+      confetti.appendChild(c);
+      setTimeout(() => c.remove(), 2000);
+    }
+  }
+
+  document.getElementById('btn1').addEventListener('click', () => {
+    createToast("You’re beautiful, inside and out — just like a lily. 🌸");
+    launchConfetti();
+  });
+
+  document.getElementById('btn2').addEventListener('click', () => {
+    createToast("Keep going, gorgeous. You’re doing better than you think. 💪💖");
+    launchConfetti();
+  });
+</script>
+
+</body>
+</html>
